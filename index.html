@@ -88,5 +88,18 @@ h1{margin:0;color:var(--wine);font-size:clamp(19px,3.2vw,27px);letter-spacing:.0
 <p class="signature">joke is fun</p>
 </section>
 </main>
+<script>
+document.getElementById("unlock-form").addEventListener("submit", function(event) {
+  event.preventDefault();
+  const entered = document.getElementById("site-password").value;
+  if (entered === "Anas") {
+    document.getElementById("lock-screen").hidden = true;
+    document.getElementById("invitation-content").hidden = false;
+  } else {
+    document.getElementById("lock-error").textContent = "Incorrect password";
+    document.getElementById("site-password").select();
+  }
+});
+</script>
 </body>
 </html>
