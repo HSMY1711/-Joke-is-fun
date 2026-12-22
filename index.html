@@ -45,7 +45,24 @@ h1{margin:0;color:var(--wine);font-size:clamp(19px,3.2vw,27px);letter-spacing:.0
 </style>
 </head>
 <body>
-<main class="invitation">
+<style>
+.lock-screen{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0,#7d1c32 0,transparent 58%),linear-gradient(135deg,#360512,#650e25 55%,#3b0717);font-family:Arial,sans-serif}
+.lock-card{width:min(390px,100%);padding:34px 26px;text-align:center;color:#fffbed;background:rgba(255,251,237,.10);border:1px solid rgba(230,206,131,.65);box-shadow:0 20px 70px #17020c66;backdrop-filter:blur(18px)}
+.lock-card h1{margin:0 0 22px;color:#e6ce83;font:600 24px Georgia,serif}
+.lock-card input{width:100%;padding:14px 15px;border:1px solid #d5b765;background:#fffbed;color:#281b18;font-size:17px;text-align:center;outline:none}
+.lock-card button{width:100%;margin-top:14px;padding:13px;border:1px solid #e6ce83;background:#c5a04b;color:#3b0717;font-size:15px;font-weight:700;cursor:pointer}
+.lock-error{min-height:20px;margin:12px 0 0;color:#ffe1e1;font-size:13px}
+[hidden]{display:none!important}
+</style>
+<section class="lock-screen" id="lock-screen" aria-label="Password required">
+  <form class="lock-card" id="unlock-form">
+    <h1>Password</h1>
+    <input id="site-password" type="password" placeholder="Enter password" aria-label="Password" autocomplete="off" required>
+    <button type="submit">Continue</button>
+    <p class="lock-error" id="lock-error" role="alert"></p>
+  </form>
+</section>
+<main class="invitation" id="invitation-content" hidden>
 <div class="corner tl" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 112C8 55 55 8 112 4M8 82C32 76 46 57 48 32C70 42 88 26 93 8M18 108C24 82 42 70 66 68C58 91 75 104 100 98M24 24c12 0 18 8 18 18M65 16c-2 15 5 23 19 25M13 58c15-8 25-5 31 9M80 80c-1-14 8-22 24-24"/><path d="M42 32c-8 8-8 18 1 26 9-8 9-18-1-26ZM68 68c-10 8-10 19 0 28 10-9 10-20 0-28ZM92 40c-8 7-8 15 0 23 8-8 8-16 0-23Z"/><circle cx="42" cy="32" r="3" fill="currentColor"/><circle cx="68" cy="68" r="3" fill="currentColor"/><circle cx="92" cy="40" r="3" fill="currentColor"/></svg></div>
 <div class="corner tr" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 112C8 55 55 8 112 4M8 82C32 76 46 57 48 32C70 42 88 26 93 8M18 108C24 82 42 70 66 68C58 91 75 104 100 98M24 24c12 0 18 8 18 18M65 16c-2 15 5 23 19 25M13 58c15-8 25-5 31 9M80 80c-1-14 8-22 24-24"/><path d="M42 32c-8 8-8 18 1 26 9-8 9-18-1-26ZM68 68c-10 8-10 19 0 28 10-9 10-20 0-28ZM92 40c-8 7-8 15 0 23 8-8 8-16 0-23Z"/><circle cx="42" cy="32" r="3" fill="currentColor"/><circle cx="68" cy="68" r="3" fill="currentColor"/><circle cx="92" cy="40" r="3" fill="currentColor"/></svg></div>
 <div class="corner bl" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 112C8 55 55 8 112 4M8 82C32 76 46 57 48 32C70 42 88 26 93 8M18 108C24 82 42 70 66 68C58 91 75 104 100 98M24 24c12 0 18 8 18 18M65 16c-2 15 5 23 19 25M13 58c15-8 25-5 31 9M80 80c-1-14 8-22 24-24"/><path d="M42 32c-8 8-8 18 1 26 9-8 9-18-1-26ZM68 68c-10 8-10 19 0 28 10-9 10-20 0-28ZM92 40c-8 7-8 15 0 23 8-8 8-16 0-23Z"/></svg></div>
